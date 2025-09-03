@@ -1,0 +1,97 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+
+{% block main %}
+  <div class="container">
+    <!-- 🔍 Search Form -->
+    <div class="search my-4">
+      <form method="GET" action="{% url 'home' %}" class="d-flex">
+        {% csrf_token %}
+        <input 
+          type="text" 
+          name="q" 
+          class="form-control me-2" 
+          placeholder="Search movies..." 
+          value="{{ request.GET.q|default:'' }}"
+        >
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </div>
+
+    <!-- 🎬 Movies List -->
+    {% for movie in movies %}
+    <a href="{% url 'movie_detail' movie.id %}">
+      <div class="thumbnail">
+        <img src="{{ movie.thumbnail.url }}" alt="thumbnail" />
+      </div>
+      <div class="title">{{ movie.title }}</div>
+    </a>
+    {% empty %}
+      <p class="text-center text-muted">No movies found.</p>
+    {% endfor %}
+  </div>
+
+  <!-- ✅ Bootstrap Pagination with Ellipsis -->
+  <div class="d-flex justify-content-center mt-4">
+    <nav aria-label="Movie pagination">
+      <ul class="pagination">
+
+        <!-- Previous Button -->
+        {% if movies.has_previous %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ movies.previous_page_number }}" aria-label="Previous">
+              <span aria-hidden="true" class="text-primary">&laquo; Prev</span>
+            </a>
+          </li>
+        {% endif %}
+
+        <!-- First Page -->
+        {% if movies.number > 3 %}
+          <li class="page-item">
+            <a class="page-link" href="?page=1">1</a>
+          </li>
+          {% if movies.number > 4 %}
+            <li class="page-item disabled"><span class="page-link">...</span></li>
+          {% endif %}
+        {% endif %}
+
+        <!-- Nearby Pages -->
+        {% for num in movies.paginator.page_range %}
+          {% if num >= movies.number|add:'-2' and num <= movies.number|add:'2' %}
+            {% if movies.number == num %}
+              <li class="page-item active" aria-current="page">
+                <span class="page-link">{{ num }}</span>
+              </li>
+            {% else %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+              </li>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+
+        <!-- Last Page -->
+        {% if movies.number < movies.paginator.num_pages|add:'-2' %}
+          {% if movies.number < movies.paginator.num_pages|add:'-3' %}
+            <li class="page-item disabled"><span class="page-link" class="text-primary">...</span></li>
+          {% endif %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ movies.paginator.num_pages }}">
+              {{ movies.paginator.num_pages }}
+            </a>
+          </li>
+        {% endif %}
+
+        <!-- Next Button -->
+        {% if movies.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ movies.next_page_number }}" aria-label="Next">
+              <span aria-hidden="true" class="text-primary">Next &raquo;</span>
+            </a>
+          </li>
+        {% endif %}
+
+      </ul>
+    </nav>
+  </div>
+{% endblock %}

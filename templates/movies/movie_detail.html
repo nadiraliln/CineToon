@@ -1,0 +1,60 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'movies/movie_detail.css' %}" />
+{% endblock %}
+
+{% block main %}
+<section id="movie-detail" class="pt-4 pb-4">
+  <div class="container">
+
+    <!-- Movie Detail -->
+    <div class="row">
+      <!-- Thumbnail -->
+      <div class="col-md-5">
+        <h1 class="mb-3 text-center mb-4">{{ movie.title }}</h1>
+        <div class="movie-thumbnail mb-3">
+          <img src="{{ movie.thumbnail.url }}" class="w-100 rounded shadow" alt="{{ movie.title }}">
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="col-md-7">
+        <h3 class="mb-3 mt-3">{{ movie.subdescription }}</h3>
+        <div class="screenshots d-flex flex-column px-3 py-2 gap-2 align-items-center">
+          <h3 class="text-primary text-center w-100 border-bottom border-light">Screenshots</h3>
+          {% for screenshot in movie.screenshots.all %}
+          <img src="{{ screenshot.image.url }}" alt="Screenshot" class="w-100" />
+          {% empty %}
+          <p>No screenshots available!</p>
+          {% endfor %}
+        </div>
+        
+        <p class="lead">{{ movie.subdescription }}</p>
+
+        <!-- Watch Button -->
+        <h2 class="text-center py-2">Download Links</h2>
+        {% for dlink in movie.download_links.all %}
+        <a href="{{ dlink.link }}" class="mt-3 text-center text-primary d-block border-bottom border-light" target="_blank">
+           {{dlink.link_title}}
+        </a>
+        {% empty %}
+        <p>No links available!</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Extra Section -->
+    <div class="row mt-5">
+      <div class="col-12">
+        <h4 class="mb-3">More About This Movie</h4>
+        <p>
+          {{ movie.description|default:"No additional details available." }}
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

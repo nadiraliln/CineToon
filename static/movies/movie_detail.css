@@ -1,0 +1,10 @@
+.movie-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.movie-title {
+  padding: 0px 5px;
+  line-height: 33px;
+}

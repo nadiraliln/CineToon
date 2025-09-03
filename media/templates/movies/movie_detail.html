@@ -1,0 +1,14 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'movies/movie_detail.css' %}" />
+{% endblock %}
+
+{% block main %}
+<div class="movie-detail">
+  <h2 class="movie-title">{{ movie.title }}</h2>
+  <img src="{{ movie.thumbnail.url }}" alt="{{ movie.title }}" width="320" />
+  <div class="movie-description">{{ movie.description_html|safe }}</div>
+</div>
+{% endblock %}

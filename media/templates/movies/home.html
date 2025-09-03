@@ -1,0 +1,16 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+
+{% block main %}
+  <div class="container">
+    {% for movie in movies %}
+    <a href="{% url 'movie_detail' movie.id %}">
+      <div class="thumbnail">
+        <img src="{{ movie.thumbnail.url }}" alt="thumbnail" />
+      </div>
+      
+      <div class="title">{{movie.title}}</div>
+    </a>
+    {% endfor %}
+  </div>
+{% endblock %}
